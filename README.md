@@ -1,20 +1,33 @@
-# Telegram AI Board Free V2
 
-Version 2 adds separate persistent memory for each project.
+# Telegram AI Board Free V3 — Documents
 
-Upgrade: replace files in the same GitHub repository and commit. Railway should deploy automatically. Existing PostgreSQL data is preserved because the schema uses CREATE TABLE IF NOT EXISTS and ALTER TABLE ... ADD COLUMN IF NOT EXISTS.
+V3 adds project documents.
 
-Commands:
-/projects
-/project_new Mongolia Solar 100 MW
-/project_open Mongolia Solar 100 MW
-/project_info
-/project_update country=Mongolia
-/project_update sector=Solar PV
-/project_update capacity_mw=100
-/project_update capex=65000000
-/project_update currency=USD
-/project_update ppa_term=15 years
-/project_update status=development
-/project_update notes=Grid study pending
-/project_close
+Supported:
+- PDF
+- DOCX
+- XLSX
+- TXT
+- CSV
+
+## Upgrade
+Replace files in the SAME GitHub repository and commit.
+Do not delete Railway variables or PostgreSQL.
+
+Add two optional Railway variables:
+MAX_FILE_MB=15
+DOC_CONTEXT_CHARS=12000
+
+Railway redeploys automatically.
+
+## Use
+1. Open a project:
+   /project_open Mongolia Solar 100 MW
+2. Send a PDF/DOCX/XLSX/TXT/CSV as a Telegram file.
+3. Bot extracts text and stores it in PostgreSQL.
+4. Ask normal questions about the project/document.
+5. /documents lists stored docs.
+6. /document_delete 3 deletes document ID 3.
+
+The bot uses simple PostgreSQL text ranking and injects up to several document excerpts into the AI context.
+This is an MVP retrieval system, not yet full vector RAG.

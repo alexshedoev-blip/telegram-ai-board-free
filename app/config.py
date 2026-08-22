@@ -1,8 +1,11 @@
+
 import os
 from dataclasses import dataclass
 
 def _ids(raw: str) -> set[int]:
-    return {int(x.strip()) for x in raw.split(",") if x.strip()} if raw.strip() else set()
+    if not raw.strip():
+        return set()
+    return {int(x.strip()) for x in raw.split(",") if x.strip()}
 
 @dataclass(frozen=True)
 class Settings:
@@ -14,6 +17,8 @@ class Settings:
     openrouter_model: str
     allowed_user_ids: set[int]
     history_limit: int
+    max_file_mb: int
+    doc_context_chars: int
 
 def load_settings() -> Settings:
     return Settings(
@@ -25,4 +30,6 @@ def load_settings() -> Settings:
         openrouter_model=os.getenv("OPENROUTER_MODEL", "openrouter/free"),
         allowed_user_ids=_ids(os.getenv("ALLOWED_USER_IDS", "")),
         history_limit=int(os.getenv("HISTORY_LIMIT", "16")),
+        max_file_mb=int(os.getenv("MAX_FILE_MB", "15")),
+        doc_context_chars=int(os.getenv("DOC_CONTEXT_CHARS", "12000")),
     )
